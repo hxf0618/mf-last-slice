@@ -20,6 +20,10 @@ ENTRY = (
 def main() -> int:
     output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     output_path = os.path.join(output_dir, "entry.txt")
+    # Guard: the bounty caps the line at 140 characters; refuse to ship
+    # anything outside 1-140 so a bad edit can never silently break the entry.
+    assert 1 <= len(ENTRY) <= 140, f"entry is {len(ENTRY)} chars, want 1-140"
+    assert ENTRY == ENTRY.strip(), "entry has leading/trailing whitespace"
     os.makedirs(output_dir, exist_ok=True)
     with open(output_path, "w", encoding="utf-8", newline="") as f:
         f.write(ENTRY)
